@@ -1,0 +1,145 @@
+{
+  "student": {
+    "name": "Alex Martínez",
+    "semester": 3
+  },
+  "subjects": [
+    {
+      "id": 1,
+      "name": "Diseño Web",
+      "progress": 85,
+      "grade": 9.5
+    },
+    {
+      "id": 2,
+      "name": "Programación",
+      "progress": 70,
+      "grade": 9
+    },
+    {
+      "id": 3,
+      "name": "Innovación",
+      "progress": 60,
+      "grade": 9.2
+    },
+    {
+      "id": 4,
+      "name": "Matemáticas",
+      "progress": 80,
+      "grade": 8.5
+    },
+    {
+      "id": 5,
+      "name": "Física",
+      "progress": 65,
+      "grade": 8.2
+    },
+    {
+      "id": 6,
+      "name": "Inglés",
+      "progress": 90,
+      "grade": 9
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Prototipo de interfaz",
+      "subjectId": 1,
+      "dueLabel": "Mañana",
+      "priority": "Alta",
+      "done": false
+    },
+    {
+      "id": 2,
+      "name": "Reporte de investigación",
+      "subjectId": 3,
+      "dueLabel": "Miércoles",
+      "priority": "Alta",
+      "done": false
+    },
+    {
+      "id": 3,
+      "name": "Ejercicios de programación",
+      "subjectId": 2,
+      "dueLabel": "Jueves",
+      "priority": "Media",
+      "done": false
+    },
+    {
+      "id": 4,
+      "name": "Práctica de inglés",
+      "subjectId": 6,
+      "dueLabel": "Viernes",
+      "priority": "Baja",
+      "done": false
+    },
+    {
+      "id": 5,
+      "name": "Práctica de CSS",
+      "subjectId": 1,
+      "dueLabel": "Entregada",
+      "priority": "Media",
+      "done": true
+    },
+    {
+      "id": 6,
+      "name": "Ejercicios de lógica",
+      "subjectId": 2,
+      "dueLabel": "Entregada",
+      "priority": "Media",
+      "done": true
+    },
+    {
+      "id": 7,
+      "name": "Lectura de innovación",
+      "subjectId": 3,
+      "dueLabel": "Entregada",
+      "priority": "Baja",
+      "done": true
+    },
+    {
+      "id": 8,
+      "name": "Vocabulario",
+      "subjectId": 6,
+      "dueLabel": "Entregada",
+      "priority": "Baja",
+      "done": true
+    },
+    {
+      "id": 9,
+      "name": "Ejercicios de álgebra",
+      "subjectId": 4,
+      "dueLabel": "Entregada",
+      "priority": "Media",
+      "done": true
+    },
+    {
+      "id": 10,
+      "name": "Reporte de laboratorio",
+      "subjectId": 5,
+      "dueLabel": "Entregada",
+      "priority": "Alta",
+      "done": true
+    }
+  ],
+  "previousWeeks": [
+    2,
+    4,
+    3
+  ],
+  "activity": [
+    {
+      "text": "Completaste Práctica de CSS",
+      "time": "Hace 20 minutos"
+    },
+    {
+      "text": "Nueva tarea de Programación",
+      "time": "Hace 2 horas"
+    },
+    {
+      "text": "Actualización de promedio",
+      "time": "Ayer"
+    }
+  ]
+}

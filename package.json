@@ -1,0 +1,25 @@
+{
+  "name": "edupanel-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --mode demo",
+    "dev:lectura": "vite --mode lectura",
+    "dev:api": "vite",
+    "server": "node server/index.js",
+    "build": "vite build --mode demo",
+    "build:api": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "chart.js": "4.6.2",
+    "lucide": "1.84.0"
+  }
+}

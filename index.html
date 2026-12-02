@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fa">
+    <meta name="description" content="EduPanel. Revisa tus tareas, materias y progreso en un solo lugar.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='m6 13 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>EduPanel · Organiza tu semestre</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="EduPanel, ir al Dashboard">
+          <span class="brand-mark"><i data-lucide="graduation-cap" aria-hidden="true"></i></span>
+          <span><strong>EduPanel</strong><small>Espacio académico</small></span>
+        </a>
+        <nav class="section-nav" aria-label="Secciones">
+          <a href="#dashboard" aria-current="page"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+          <a href="#materias"><i data-lucide="book-open" aria-hidden="true"></i>Mis materias</a>
+          <a href="#tareas"><i data-lucide="list-todo" aria-hidden="true"></i>Mis tareas</a>
+          <a href="#progreso"><i data-lucide="trending-up" aria-hidden="true"></i>Mi progreso</a>
+        </nav>
+        <section class="semester-card" aria-labelledby="semester-title">
+          <h2 id="semester-title">Tu semestre</h2>
+          <p id="semester-summary"></p>
+          <div class="progress-track" aria-hidden="true"><span id="semester-bar"></span></div>
+        </section>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <p class="breadcrumb">Mi espacio <span aria-hidden="true">/</span> <strong id="current-view">Dashboard</strong></p>
+          <div class="profile">
+            <span class="avatar" id="student-initials" aria-hidden="true"></span>
+            <div>
+              <strong id="student-name"></strong>
+              <small id="student-semester"></small>
+            </div>
+          </div>
+        </header>
+
+        <main class="content" id="main-content" data-view="dashboard" tabindex="-1">
+          <div class="panel connection-state" id="connection-state">
+            <p id="connection-message" role="status">Cargando el tablero…</p>
+            <button class="retry-button" id="retry-load" type="button" hidden>Reintentar</button>
+          </div>
+          <div id="dashboard-skeleton" aria-hidden="true" hidden>
+            <div class="welcome skeleton-welcome">
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-description"></span>
+            </div>
+            <div class="metrics" id="skeleton-metrics">
+              <div class="panel metric skeleton-metric">
+                <span class="icon-tile skeleton-block"></span><span class="skeleton-block skeleton-label"></span>
+                <span class="metric-value skeleton-block"></span><span class="metric-detail skeleton-block"></span>
+              </div>
+              <div class="panel metric skeleton-metric">
+                <span class="icon-tile skeleton-block"></span><span class="skeleton-block skeleton-label"></span>
+                <span class="metric-value skeleton-block"></span><span class="metric-detail skeleton-block"></span>
+              </div>
+              <div class="panel metric skeleton-metric">
+                <span class="icon-tile skeleton-block"></span><span class="skeleton-block skeleton-label"></span>
+                <span class="metric-value skeleton-block"></span><span class="metric-detail skeleton-block"></span>
+              </div>
+              <div class="panel metric skeleton-metric">
+                <span class="icon-tile skeleton-block"></span><span class="skeleton-block skeleton-label"></span>
+                <span class="metric-value skeleton-block"></span><span class="metric-detail skeleton-block"></span>
+              </div>
+            </div>
+            <div class="panel-grid">
+              <div class="panel tasks" data-skeleton-view="tareas">
+                <span class="skeleton-block skeleton-heading"></span>
+                <span class="skeleton-block skeleton-filters"></span>
+                <div class="task-list">
+                  <div class="task task-row skeleton-task"><span class="skeleton-copy"></span></div>
+                  <div class="task task-row skeleton-task"><span class="skeleton-copy"></span></div>
+                  <div class="task task-row skeleton-task"><span class="skeleton-copy"></span></div>
+                  <div class="task task-row skeleton-task"><span class="skeleton-copy"></span></div>
+                </div>
+              </div>
+              <div class="panel progress" data-skeleton-view="progreso">
+                <div class="progress-overview skeleton-progress">
+                  <span class="skeleton-block"></span>
+                  <span class="skeleton-block"></span>
+                </div>
+                <span class="skeleton-block skeleton-heading"></span>
+                <div class="chart-area skeleton-plot">
+                  <span class="skeleton-block"></span><span class="skeleton-block"></span>
+                  <span class="skeleton-block"></span><span class="skeleton-block"></span>
+                </div>
+                <span class="skeleton-block skeleton-key"></span>
+              </div>
+              <div class="panel courses" data-skeleton-view="materias">
+                <span class="skeleton-block skeleton-heading"></span>
+                <div class="subject-list">
+                  <span class="subject skeleton-subject"></span><span class="subject skeleton-subject"></span>
+                  <span class="subject skeleton-subject"></span><span class="subject skeleton-subject"></span>
+                  <span class="subject skeleton-subject"></span><span class="subject skeleton-subject"></span>
+                </div>
+              </div>
+              <div class="panel recent-activity">
+                <span class="skeleton-block skeleton-heading"></span>
+                <span class="skeleton-block skeleton-activity"></span>
+                <span class="skeleton-block skeleton-activity"></span>
+                <span class="skeleton-block skeleton-activity"></span>
+              </div>
+            </div>
+          </div>
+          <div id="dashboard-content" aria-busy="true" hidden>
+            <p class="mode-note" id="mode-note" hidden></p>
+            <div class="welcome">
+              <h1 id="greeting" tabindex="-1"></h1>
+              <p id="view-description"></p>
+            </div>
+
+            <section class="metrics" aria-label="Indicadores académicos">
+              <article class="panel metric">
+                <span class="icon-tile"><i data-lucide="book-open" aria-hidden="true"></i></span>
+                <h2>Materias inscritas</h2>
+                <p class="metric-value" id="subject-total"></p>
+                <p class="metric-detail" id="metric-semester"></p>
+              </article>
+              <article class="panel metric">
+                <span class="icon-tile tone-warning"><i data-lucide="list-todo" aria-hidden="true"></i></span>
+                <h2>Tareas pendientes</h2>
+                <p class="metric-value" id="pending-total"></p>
+                <p class="metric-detail" id="priority-total"></p>
+              </article>
+              <article class="panel metric">
+                <span class="icon-tile tone-success"><i data-lucide="star" aria-hidden="true"></i></span>
+                <h2>Promedio general</h2>
+                <p class="metric-value" id="grade-average"></p>
+                <p class="metric-detail">Escala de 0 a 10</p>
+              </article>
+              <article class="panel metric">
+                <span class="icon-tile tone-blue"><i data-lucide="trending-up" aria-hidden="true"></i></span>
+                <h2>Progreso semanal</h2>
+                <p class="metric-value" id="weekly-progress"></p>
+                <p class="metric-detail" id="completed-total"></p>
+              </article>
+            </section>
+
+            <div class="panel-grid">
+              <section class="panel tasks" id="tareas" tabindex="-1" aria-labelledby="tasks-title">
+                <div class="panel-heading">
+                  <h2 id="tasks-title">Mis tareas</h2>
+                  <p class="panel-count" id="task-count"></p>
+                </div>
+                <p class="save-message" id="save-message" role="status" hidden></p>
+                <div class="filters" role="group" aria-label="Filtrar tareas">
+                  <button type="button" data-filter="all" aria-pressed="false" aria-controls="task-list">Todas</button>
+                  <button type="button" data-filter="pending" aria-pressed="true" aria-controls="task-list">Pendientes</button>
+                  <button type="button" data-filter="completed" aria-pressed="false" aria-controls="task-list">Completadas</button>
+                </div>
+                <ul class="task-list" id="task-list"></ul>
+                <p class="empty-state" id="empty-tasks" hidden></p>
+              </section>
+
+              <section class="panel progress" id="progreso" tabindex="-1" aria-labelledby="progress-title">
+                <div class="progress-overview" id="progress-overview" hidden>
+                  <p class="progress-label">Progreso semanal</p>
+                  <p class="progress-value" id="progress-value"></p>
+                  <p class="progress-caption" id="progress-caption"></p>
+                </div>
+                <div class="panel-heading">
+                  <div>
+                    <h2 id="progress-title">Mi progreso académico</h2>
+                    <p>Tareas completadas por semana</p>
+                  </div>
+                  <p class="panel-count" id="week-count"></p>
+                </div>
+                <figure>
+                  <div class="chart-area">
+                    <canvas id="weekly-chart" role="img" aria-label="Tareas completadas por semana" aria-describedby="chart-summary"></canvas>
+                  </div>
+                  <figcaption>
+                    <p class="sr-only" id="chart-summary"></p>
+                    <div class="chart-key" aria-hidden="true">
+                      <span><i class="chart-swatch"></i>Semanas anteriores</span>
+                      <span><i class="chart-swatch current-week"></i>Semana actual</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </section>
+
+              <section class="panel courses" id="materias" tabindex="-1" aria-labelledby="courses-title">
+                <div class="panel-heading">
+                  <h2 id="courses-title">Mis materias</h2>
+                  <p class="panel-count" id="subject-count"></p>
+                </div>
+                <ul class="subject-list" id="subject-list"></ul>
+              </section>
+
+              <section class="panel recent-activity" aria-labelledby="activity-title">
+                <div class="panel-heading">
+                  <div>
+                    <h2 id="activity-title">Actividad reciente</h2>
+                    <p>Eventos de demostración</p>
+                  </div>
+                </div>
+                <ul class="activity-list" id="activity-list"></ul>
+              </section>
+            </div>
+          </div>
+
+          <footer class="page-note">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <p>Los datos y las fechas son ficticios.</p>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <p class="sr-only" id="task-feedback" role="status"></p>
+
+    <template id="task-template">
+      <li class="task">
+        <label class="task-row">
+          <input type="checkbox">
+          <span class="task-copy">
+            <strong></strong>
+            <small></small>
+          </span>
+          <span class="priority"></span>
+        </label>
+      </li>
+    </template>
+
+    <template id="subject-template">
+      <li class="subject">
+        <span class="icon-tile"><i data-lucide="book-open" aria-hidden="true"></i></span>
+        <h3></h3>
+        <div class="subject-grade"><span>Calificación</span><strong></strong></div>
+        <div class="subject-detail"><span>Avance</span><strong></strong></div>
+        <div class="progress-track" aria-hidden="true"><span></span></div>
+      </li>
+    </template>
+
+    <template id="activity-template">
+      <li class="activity">
+        <span class="icon-tile"><i data-lucide="circle-check" aria-hidden="true"></i></span>
+        <div><strong></strong><small></small></div>
+      </li>
+    </template>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
